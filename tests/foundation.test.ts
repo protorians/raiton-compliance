@@ -2,6 +2,7 @@ import "reflect-metadata"
 import {afterEach, describe, expect, it} from "bun:test"
 import {
   CAPABILITIES,
+  CAPABILITY_DEFINITIONS,
   IMPLEMENTED_CAPABILITIES,
   MemoryComplianceAdapter,
 } from "../source/index.ts"
@@ -83,6 +84,16 @@ describe("compliance foundation", () => {
     })
     await kernel.logEvent("ComplianceStarted", {capabilities: config().capabilities})
     expect(events).toEqual(["started"])
+  })
+
+  it("declares routes, commands, MCP tools and events per capability", () => {
+    for (const definition of CAPABILITY_DEFINITIONS) {
+      expect(definition.routes.length).toBeGreaterThan(0)
+      expect(definition.commands.length).toBeGreaterThan(0)
+      expect(Array.isArray(definition.mcpTools)).toBe(true)
+      expect(definition.events.length).toBeGreaterThan(0)
+    }
+    expect(CAPABILITY_DEFINITIONS.find(item => item.id === "dsr")?.mcpTools).toEqual(["compliance.dsr"])
   })
 
   it("supports multi-tenant configuration", () => {

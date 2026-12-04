@@ -37,6 +37,7 @@ describe("compliance public surface", () => {
     expect(compliance.Residency).toBeDefined()
     expect(compliance.COMPLIANCE_ERRORS.DSR_NOT_FOUND.code).toBe("COMPLIANCE_DSR_NOT_FOUND")
     expect(compliance.CANONICAL_ENTITIES.length).toBe(17)
+    expect(Object.values(compliance.COMPLIANCE_HTTP_CONTRACTS).every(contract => contract.scopes.length > 0)).toBe(true)
     expect(compliance.COMPLIANCE_AGENT_TOOLS.map(tool => tool.name)).toEqual([
       "compliance.scan",
       "compliance.report",

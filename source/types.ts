@@ -48,6 +48,10 @@ export interface CapabilityDefinition {
   requires: readonly CapabilityId[]
   aliases: readonly string[]
   service: string | null
+  routes: readonly string[]
+  commands: readonly string[]
+  mcpTools: readonly string[]
+  events: readonly string[]
 }
 
 export const CAPABILITY_DEFINITIONS: readonly CapabilityDefinition[] = [
@@ -59,6 +63,10 @@ export const CAPABILITY_DEFINITIONS: readonly CapabilityDefinition[] = [
     requires: [],
     aliases: ["core", "socle", "base"],
     service: "ComplianceKernel",
+    routes: ["/compliance/health"],
+    commands: ["init", "doctor", "capabilities", "generate"],
+    mcpTools: [],
+    events: ["ComplianceStarted", "ComplianceInstallationCompleted"],
   },
   {
     id: "data-classification",
@@ -68,6 +76,10 @@ export const CAPABILITY_DEFINITIONS: readonly CapabilityDefinition[] = [
     requires: ["foundation"],
     aliases: ["classification", "classify", "pii"],
     service: "ClassificationService",
+    routes: ["/compliance/assets", "/compliance/classifications"],
+    commands: ["classify"],
+    mcpTools: ["compliance.scan"],
+    events: ["ComplianceClassificationDeclared", "ComplianceClassificationPropagated"],
   },
   {
     id: "retention",
@@ -77,6 +89,10 @@ export const CAPABILITY_DEFINITIONS: readonly CapabilityDefinition[] = [
     requires: ["data-classification"],
     aliases: ["retention-policy", "conservation"],
     service: "RetentionService",
+    routes: ["/compliance/retention/policies", "/compliance/retention/records", "/compliance/retention/holds", "/compliance/retention/scan", "/compliance/retention/due"],
+    commands: ["retention"],
+    mcpTools: ["compliance.scan"],
+    events: ["ComplianceRetentionDeclared", "ComplianceRetentionTracked", "ComplianceRetentionExecuted", "ComplianceRetentionExtended", "ComplianceRetentionHoldPlaced"],
   },
   {
     id: "dsr",
@@ -86,6 +102,10 @@ export const CAPABILITY_DEFINITIONS: readonly CapabilityDefinition[] = [
     requires: ["retention"],
     aliases: ["data-subject-request", "rights", "gdpr-rights"],
     service: "DsrService",
+    routes: ["/compliance/dsr", "/compliance/dsr/verify", "/compliance/dsr/process", "/compliance/dsr/reject", "/compliance/dsr/overdue", "/compliance/dsr/export"],
+    commands: ["dsr"],
+    mcpTools: ["compliance.dsr"],
+    events: ["ComplianceDsrOpened", "ComplianceDsrVerified", "ComplianceDsrCompleted", "ComplianceDsrOverdue"],
   },
   {
     id: "policies",
@@ -95,6 +115,10 @@ export const CAPABILITY_DEFINITIONS: readonly CapabilityDefinition[] = [
     requires: ["data-classification"],
     aliases: ["policy", "controls", "rules"],
     service: "PoliciesService",
+    routes: ["/compliance/policies", "/compliance/policies/evaluate", "/compliance/controls", "/compliance/controls/run"],
+    commands: ["scan"],
+    mcpTools: ["compliance.scan"],
+    events: ["CompliancePolicyDeclared", "ComplianceControlRun"],
   },
   {
     id: "evidence",
@@ -104,6 +128,10 @@ export const CAPABILITY_DEFINITIONS: readonly CapabilityDefinition[] = [
     requires: ["policies"],
     aliases: ["proof", "audit-evidence"],
     service: "EvidenceService",
+    routes: ["/compliance/evidence", "/compliance/evidence/verify", "/compliance/evidence/revoke"],
+    commands: ["evidence"],
+    mcpTools: ["compliance.evidence"],
+    events: ["ComplianceEvidenceRecorded", "ComplianceEvidenceRevoked"],
   },
   {
     id: "reports",
@@ -113,6 +141,10 @@ export const CAPABILITY_DEFINITIONS: readonly CapabilityDefinition[] = [
     requires: ["evidence"],
     aliases: ["reporting", "audit-report"],
     service: "ReportsService",
+    routes: ["/compliance/reports", "/compliance/reports/verify"],
+    commands: ["report"],
+    mcpTools: ["compliance.report"],
+    events: ["ComplianceReportGenerated"],
   },
   {
     id: "frameworks",
@@ -122,6 +154,10 @@ export const CAPABILITY_DEFINITIONS: readonly CapabilityDefinition[] = [
     requires: ["policies"],
     aliases: ["gdpr", "hipaa", "soc2", "iso27001", "ai-act", "psd2"],
     service: "FrameworksService",
+    routes: ["/compliance/frameworks"],
+    commands: ["report"],
+    mcpTools: ["compliance.scan", "compliance.report"],
+    events: ["ComplianceFrameworkRegistered"],
   },
   {
     id: "data-residency",
@@ -131,6 +167,10 @@ export const CAPABILITY_DEFINITIONS: readonly CapabilityDefinition[] = [
     requires: ["data-classification"],
     aliases: ["residency", "transfers", "regions"],
     service: "ResidencyService",
+    routes: ["/compliance/residency/rules", "/compliance/residency/locations", "/compliance/residency/check", "/compliance/residency/transfer", "/compliance/residency/transfers"],
+    commands: ["residency"],
+    mcpTools: ["compliance.scan"],
+    events: ["ComplianceResidencyDeclared", "ComplianceTransferApproved", "ComplianceTransferDenied"],
   },
 ]
 

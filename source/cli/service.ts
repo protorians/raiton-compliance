@@ -117,6 +117,7 @@ export class ComplianceCliService {
         files.push(...writePersistence(plan, this.workdir))
       }
 
+      this.reset()
       const data = {
         config: CONFIG_FILE,
         capabilities: config.capabilities,
