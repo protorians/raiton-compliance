@@ -1,0 +1,80 @@
+# @raiton/compliance
+
+Executable compliance for the Raiton framework: data classification, retention, DSR, policies, evidence, reports, frameworks and data residency.
+
+## Package
+
+- Name: `@raiton/compliance`
+- Version: `0.0.1`
+- Runtime: Bun >= 1.4, Raiton `6.20.0-beta.41`
+- Entry point: `source/index.ts`
+- CLI: `raiton compliance ...`
+
+## Capabilities
+
+- `data-classification`: levels public/internal/pii/sensitive/secret, purpose, legal basis, masking, propagation.
+- `retention`: executable policies, legal holds, delete/anonymize/archive, evidence.
+- `dsr`: access, erasure, portability, objection, identity verification, deadlines, exports.
+- `policies`: machine-readable rules and continuous controls.
+- `evidence`: Ed25519-signed, digest-verifiable, revocable proofs; replaceable `EvidenceSigner`.
+- `reports`: framework reports with controls, evidence, gaps and signature verification.
+- `frameworks`: GDPR, HIPAA, PCI-DSS, SOC2, ISO27001, AI-ACT, PSD2 versioned mappings.
+- `data-residency`: rules, locations, transfers, legal basis and audit.
+
+## Core APIs
+
+```ts
+createComplianceKernel(config, {adapter, signer?, now?})
+ComplianceRuntime.use(kernel)
+kernel.hooks.register({module, classify?, retain?, collect?, erase?, object?, evidence?})
+kernel.classification.classify({module, resource, field?, level, purpose, legalBasis})
+kernel.classification.scan(tenantId?)
+kernel.retention.declare({name, legalBasis, durationDays, action?, module?})
+kernel.retention.track({policy, resourceType, resourceId, occurredAt?})
+kernel.retention.placeHold({resourceType, resourceId, reason, legalBasis, until?})
+kernel.retention.scanDue()
+kernel.dsr.open({type, requesterId, legalBasis, scope?})
+kernel.dsr.verifyIdentity({request, method, verifiedBy})
+kernel.dsr.process({request, format?})
+kernel.policies.declare({name, rules})
+kernel.policies.runControls({framework?})
+kernel.evidence.record({kind, source, subjectType, subjectId, payload})
+kernel.evidence.verify(id)
+kernel.reports.generate({framework, from?, to?})
+kernel.reports.verify(id)
+kernel.residency.declareRule({region, allowedRegions, enforce?})
+kernel.residency.transfer({fromRegion, toRegion, purpose, legalBasis?})
+kernel.scan({framework?})
+kernel.health()
+```
+
+## MCP tools
+
+- `compliance.scan` (`compliance:scan`)
+- `compliance.report` (`compliance:report`)
+- `compliance.dsr` (`compliance:dsr`)
+- `compliance.evidence` (`compliance:evidence:read`)
+
+## Commands
+
+```bash
+raiton compliance init [--preset local|team|regulated] [--orm generic] [--dry-run]
+raiton compliance doctor [--json]
+raiton compliance capabilities [--json]
+raiton compliance scan [--framework GDPR] [--tenant id] [--json]
+raiton compliance report --framework GDPR [--from ISO] [--to ISO] [--out report.json]
+raiton compliance evidence [--verify id] [--kind control] [--out evidence.json]
+raiton compliance dsr --action open|verify|process|reject|list|overdue
+raiton compliance classify --module crm --resource customers --level pii --purpose support --basis consent
+raiton compliance retention [--name crm-365 --duration 365] | [--policy id --resource-type customer --resource-id c1]
+raiton compliance residency [--region eu --allowed eu --enforce] | [--region eu --target us]
+raiton compliance generate [--orm prisma] [--dialect postgres]
+```
+
+## Rules
+
+- A control without verifiable evidence is a gap, not a pass.
+- Never log or store secrets; evidence payloads are sanitized.
+- Tenant isolation and fail-closed refusals.
+- Evidence is append-only; revocation keeps the original proof.
+- Production signs evidence through an `EvidenceSigner` backed by a KMS/HSM or `@raiton/vault`.

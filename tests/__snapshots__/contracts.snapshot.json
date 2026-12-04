@@ -1,0 +1,508 @@
+{
+  "http": {
+    "compliance.classification.asset": {
+      "method": "POST",
+      "path": "/compliance/assets"
+    },
+    "compliance.classification.classify": {
+      "method": "POST",
+      "path": "/compliance/classifications"
+    },
+    "compliance.classification.get": {
+      "method": "GET",
+      "path": "/compliance/classifications/get"
+    },
+    "compliance.classification.list": {
+      "method": "GET",
+      "path": "/compliance/classifications"
+    },
+    "compliance.retention.declare": {
+      "method": "POST",
+      "path": "/compliance/retention/policies"
+    },
+    "compliance.retention.list": {
+      "method": "GET",
+      "path": "/compliance/retention/policies"
+    },
+    "compliance.retention.track": {
+      "method": "POST",
+      "path": "/compliance/retention/records"
+    },
+    "compliance.retention.hold": {
+      "method": "POST",
+      "path": "/compliance/retention/holds"
+    },
+    "compliance.retention.release": {
+      "method": "POST",
+      "path": "/compliance/retention/holds/release"
+    },
+    "compliance.retention.scan": {
+      "method": "POST",
+      "path": "/compliance/retention/scan"
+    },
+    "compliance.retention.due": {
+      "method": "GET",
+      "path": "/compliance/retention/due"
+    },
+    "compliance.dsr.open": {
+      "method": "POST",
+      "path": "/compliance/dsr"
+    },
+    "compliance.dsr.list": {
+      "method": "GET",
+      "path": "/compliance/dsr"
+    },
+    "compliance.dsr.get": {
+      "method": "GET",
+      "path": "/compliance/dsr/get"
+    },
+    "compliance.dsr.verify": {
+      "method": "POST",
+      "path": "/compliance/dsr/verify"
+    },
+    "compliance.dsr.process": {
+      "method": "POST",
+      "path": "/compliance/dsr/process"
+    },
+    "compliance.dsr.reject": {
+      "method": "POST",
+      "path": "/compliance/dsr/reject"
+    },
+    "compliance.dsr.overdue": {
+      "method": "GET",
+      "path": "/compliance/dsr/overdue"
+    },
+    "compliance.dsr.export": {
+      "method": "GET",
+      "path": "/compliance/dsr/export"
+    },
+    "compliance.policies.declare": {
+      "method": "POST",
+      "path": "/compliance/policies"
+    },
+    "compliance.policies.evaluate": {
+      "method": "POST",
+      "path": "/compliance/policies/evaluate"
+    },
+    "compliance.controls.run": {
+      "method": "POST",
+      "path": "/compliance/controls/run"
+    },
+    "compliance.controls.list": {
+      "method": "GET",
+      "path": "/compliance/controls"
+    },
+    "compliance.controls.runs": {
+      "method": "GET",
+      "path": "/compliance/controls/runs"
+    },
+    "compliance.evidence.record": {
+      "method": "POST",
+      "path": "/compliance/evidence"
+    },
+    "compliance.evidence.list": {
+      "method": "GET",
+      "path": "/compliance/evidence"
+    },
+    "compliance.evidence.verify": {
+      "method": "GET",
+      "path": "/compliance/evidence/verify"
+    },
+    "compliance.evidence.revoke": {
+      "method": "POST",
+      "path": "/compliance/evidence/revoke"
+    },
+    "compliance.frameworks.list": {
+      "method": "GET",
+      "path": "/compliance/frameworks"
+    },
+    "compliance.frameworks.register": {
+      "method": "POST",
+      "path": "/compliance/frameworks"
+    },
+    "compliance.reports.generate": {
+      "method": "POST",
+      "path": "/compliance/reports"
+    },
+    "compliance.reports.list": {
+      "method": "GET",
+      "path": "/compliance/reports"
+    },
+    "compliance.reports.get": {
+      "method": "GET",
+      "path": "/compliance/reports/get"
+    },
+    "compliance.reports.verify": {
+      "method": "GET",
+      "path": "/compliance/reports/verify"
+    },
+    "compliance.residency.declare": {
+      "method": "POST",
+      "path": "/compliance/residency/rules"
+    },
+    "compliance.residency.location": {
+      "method": "POST",
+      "path": "/compliance/residency/locations"
+    },
+    "compliance.residency.check": {
+      "method": "GET",
+      "path": "/compliance/residency/check"
+    },
+    "compliance.residency.transfer": {
+      "method": "POST",
+      "path": "/compliance/residency/transfer"
+    },
+    "compliance.residency.transfers": {
+      "method": "GET",
+      "path": "/compliance/residency/transfers"
+    },
+    "compliance.scan": {
+      "method": "POST",
+      "path": "/compliance/scan"
+    },
+    "compliance.health": {
+      "method": "GET",
+      "path": "/compliance/health"
+    }
+  },
+  "cqrs": [
+    {
+      "name": "compliance.classification.asset",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "compliance.classification.classify",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "compliance.classification.get",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "compliance.classification.list",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "compliance.controls.list",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "compliance.controls.run",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "compliance.controls.runs",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "compliance.dsr.export",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "compliance.dsr.get",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "compliance.dsr.list",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "compliance.dsr.open",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "compliance.dsr.overdue",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "compliance.dsr.process",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "compliance.dsr.reject",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "compliance.dsr.verify",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "compliance.evidence.list",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "compliance.evidence.record",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "compliance.evidence.revoke",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "compliance.evidence.verify",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "compliance.frameworks.list",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "compliance.frameworks.register",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "compliance.health",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "compliance.policies.declare",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "compliance.policies.evaluate",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "compliance.reports.generate",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "compliance.reports.get",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "compliance.reports.list",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "compliance.reports.verify",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "compliance.residency.check",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "compliance.residency.declare",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "compliance.residency.location",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "compliance.residency.transfer",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "compliance.residency.transfers",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "compliance.retention.declare",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "compliance.retention.due",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "compliance.retention.hold",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "compliance.retention.list",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "compliance.retention.release",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "compliance.retention.scan",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "compliance.retention.track",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "compliance.scan",
+      "kind": "command",
+      "version": 1
+    }
+  ],
+  "events": [
+    {
+      "name": "compliance.classification.declared",
+      "version": 1
+    },
+    {
+      "name": "compliance.classification.propagated",
+      "version": 1
+    },
+    {
+      "name": "compliance.control.run",
+      "version": 1
+    },
+    {
+      "name": "compliance.dsr.completed",
+      "version": 1
+    },
+    {
+      "name": "compliance.dsr.opened",
+      "version": 1
+    },
+    {
+      "name": "compliance.dsr.overdue",
+      "version": 1
+    },
+    {
+      "name": "compliance.dsr.verified",
+      "version": 1
+    },
+    {
+      "name": "compliance.evidence.recorded",
+      "version": 1
+    },
+    {
+      "name": "compliance.evidence.revoked",
+      "version": 1
+    },
+    {
+      "name": "compliance.framework.registered",
+      "version": 1
+    },
+    {
+      "name": "compliance.installation.completed",
+      "version": 1
+    },
+    {
+      "name": "compliance.policy.declared",
+      "version": 1
+    },
+    {
+      "name": "compliance.report.generated",
+      "version": 1
+    },
+    {
+      "name": "compliance.residency.declared",
+      "version": 1
+    },
+    {
+      "name": "compliance.residency.transfer.approved",
+      "version": 1
+    },
+    {
+      "name": "compliance.residency.transfer.denied",
+      "version": 1
+    },
+    {
+      "name": "compliance.retention.declared",
+      "version": 1
+    },
+    {
+      "name": "compliance.retention.executed",
+      "version": 1
+    },
+    {
+      "name": "compliance.retention.extended",
+      "version": 1
+    },
+    {
+      "name": "compliance.retention.hold.placed",
+      "version": 1
+    },
+    {
+      "name": "compliance.retention.tracked",
+      "version": 1
+    },
+    {
+      "name": "compliance.scan.completed",
+      "version": 1
+    },
+    {
+      "name": "compliance.started",
+      "version": 1
+    }
+  ],
+  "agents": [
+    {
+      "name": "compliance.scan",
+      "scopes": [
+        "compliance:scan"
+      ]
+    },
+    {
+      "name": "compliance.report",
+      "scopes": [
+        "compliance:report"
+      ]
+    },
+    {
+      "name": "compliance.dsr",
+      "scopes": [
+        "compliance:dsr"
+      ]
+    },
+    {
+      "name": "compliance.evidence",
+      "scopes": [
+        "compliance:evidence:read"
+      ]
+    }
+  ],
+  "studio": [
+    "classifications",
+    "retention",
+    "dsr",
+    "policies",
+    "controls",
+    "evidence",
+    "reports",
+    "frameworks",
+    "residency",
+    "scan",
+    "health"
+  ]
+}
