@@ -135,6 +135,8 @@ kernel.health()
 ## Documentation
 
 - [Catalogue d'erreurs FR](./docs/errors.fr.md) · [EN](./docs/errors.md)
+- [Sécurité FR](./docs/security.fr.md) · [EN](./docs/security.md)
+- [Migration FR](./docs/migration.fr.md) · [EN](./docs/migration.md)
 - [Guide agents](./AGENTS.md) · [llms.txt](./llms.txt)
 - [Changelog](./CHANGELOG.md)
 - [Exemple complet](./examples/basic.ts)

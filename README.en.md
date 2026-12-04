@@ -61,4 +61,4 @@ console.log(report.status, await kernel.reports.verify(report.id))
 - Multi-tenant isolation without revealing existence.
 - Evidence is append-only; revocation is retained.
 
-See [README.md](./README.md) for the full API, [AGENTS.md](./AGENTS.md) for invariants and [docs/errors.md](./docs/errors.md) for the error catalogue.
+See [README.md](./README.md) for the full API, [AGENTS.md](./AGENTS.md) for invariants, [docs/errors.md](./docs/errors.md) for the error catalogue, [docs/security.md](./docs/security.md) for the threat model and [docs/migration.md](./docs/migration.md) for the compatibility policy.

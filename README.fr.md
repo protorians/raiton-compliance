@@ -51,4 +51,4 @@ bun source/bin/index.ts compliance doctor --json
 - Isolation multi-tenant sans révélation d'existence.
 - Preuves append-only et révocation conservée.
 
-Voir [README.md](./README.md) pour l'API complète, [AGENTS.md](./AGENTS.md) pour les invariants et [docs/errors.fr.md](./docs/errors.fr.md) pour le catalogue d'erreurs.
+Voir [README.md](./README.md) pour l'API complète, [AGENTS.md](./AGENTS.md) pour les invariants, [docs/errors.fr.md](./docs/errors.fr.md) pour le catalogue d'erreurs, [docs/security.fr.md](./docs/security.fr.md) pour le modèle de menace et [docs/migration.fr.md](./docs/migration.fr.md) pour la politique de compatibilité.
