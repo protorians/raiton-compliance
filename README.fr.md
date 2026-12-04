@@ -3,9 +3,6 @@
 > Classification, rétention, DSR, politiques, preuves, rapports, frameworks et résidence des données.
 
 **Famille** : Trust, Crypto & Compliance  
-**Vague** : Vague 2 — Trust  
-**Priorité** : P1  
-**Statut** : initialisé — socle `001` implémenté  
 **Framework cible** : Raiton `6.20.0-beta.41`
 
 ## Rôle
