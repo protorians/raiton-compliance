@@ -143,3 +143,6 @@ vite.config.ts.timestamp-*
 !.raiton/cli/
 
 .DS_Store
+
+specs/
+.specify/
