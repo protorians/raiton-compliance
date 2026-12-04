@@ -9,20 +9,29 @@
 
 ## Role
 
-`@raiton/compliance` turns compliance policies into executable controls: data classification, retention, data-subject requests, machine-readable policies, timestamped and signed evidence, auditor reports, versioned frameworks and data residency. It orchestrates Raiton building blocks and module hooks; it never reimplements auth, crypto, queues or workflow.
+`@raiton/compliance` turns compliance policies into executable controls: data classification, retention, DSR requests, machine-readable policies, timestamped and signed evidence, auditor reports, GDPR/HIPAA/PCI-DSS/SOC2/ISO 27001/AI Act/PSD2 frameworks and data residency. It consumes `@raiton/auth`, `@raiton/vault`, `@raiton/workflow` and the hooks of other modules; it reimplements neither auth, nor crypto, nor queue, nor workflow.
 
 ## Capabilities
 
-| Capability | Description | Depends on |
-|---|---|---|
-| `data-classification` | Public, internal, PII, sensitive and secret levels, purpose, legal basis, masking and propagation. | foundation |
-| `retention` | Policies per domain, tenant, purpose and legal basis, holds and execution proofs. | data-classification |
-| `dsr` | Access, erasure, portability and objection with identity verification and deadlines. | retention |
-| `policies` | Machine-readable rules and continuous controls. | data-classification |
-| `evidence` | Signed, verifiable, revocable and exportable proofs. | policies |
-| `reports` | Reports per framework, period and scope. | evidence |
-| `frameworks` | GDPR, HIPAA, PCI-DSS, SOC2, ISO 27001, AI Act, PSD2. | policies |
-| `data-residency` | Regions, transfers and per-tenant restrictions. | data-classification |
+| Capability | Description | Depends on | Status |
+|---|---|---|---|
+| `data-classification` | PII, sensitive, secret and public classification, purpose, legal basis, masking and propagation. | foundation | Implemented |
+| `retention` | Policies per domain, tenant, purpose and legal basis, holds, actions and evidence. | data-classification | Implemented |
+| `dsr` | Access, erasure, portability and objection with verification, deadline and proof. | retention | Implemented |
+| `policies` | Machine-readable rules, continuous controls and compliance tests. | data-classification | Implemented |
+| `evidence` | Timestamped, signed, verifiable, revocable and exportable evidence. | policies | Implemented |
+| `reports` | Reports per framework, period and scope, with controls, evidence and gaps. | evidence | Implemented |
+| `frameworks` | Versioned GDPR, HIPAA, PCI-DSS, SOC2, ISO 27001, AI Act and PSD2/SEPA. | policies | Implemented |
+| `data-residency` | Location, transfers, regions and restrictions per tenant and purpose. | data-classification | Implemented |
+
+## Surfaces
+
+- **REST**: routes generated from schema-first contracts (`COMPLIANCE_HTTP_CONTRACTS`).
+- **GraphQL**: optional surface (`COMPLIANCE_GRAPHQL_FIELDS`) delegated to the same handlers.
+- **MCP**: `compliance.scan`, `compliance.report`, `compliance.dsr`, `compliance.evidence`.
+- **CLI**: `raiton compliance init`, `doctor`, `capabilities`, `scan`, `report`, `evidence`, `dsr`, `classify`, `retention`, `residency`, `generate`.
+- **Studio**: resources generated from contracts (`COMPLIANCE_STUDIO_RESOURCES`).
+- **Agents**: `COMPLIANCE_AGENT_TOOLS` tools with scopes, without coupling the core to an LLM.
 
 ## Quick start
 
@@ -35,29 +44,98 @@ bun source/bin/index.ts compliance doctor --json
 ```
 
 ```ts
-import {ComplianceRuntime, MemoryComplianceAdapter, createComplianceKernel} from "@raiton/compliance"
+import "reflect-metadata"
+import {
+  ComplianceRuntime,
+  MemoryComplianceAdapter,
+  createComplianceKernel,
+} from "@raiton/compliance"
 
 const kernel = createComplianceKernel({}, {adapter: new MemoryComplianceAdapter()})
 ComplianceRuntime.use(kernel)
 
-const report = await kernel.reports.generate({framework: "SOC2"})
-console.log(report.status, await kernel.reports.verify(report.id))
+kernel.hooks.register({
+  module: "crm",
+  async collect() {
+    return {module: "crm", items: [{email: "user@example.com"}]}
+  },
+  async erase() {
+    return {module: "crm", deleted: 1, complete: true}
+  },
+})
+
+await kernel.classification.classify({
+  module: "crm",
+  resource: "customers",
+  field: "email",
+  level: "pii",
+  purpose: "support",
+  legalBasis: "consent",
+})
+
+const request = await kernel.dsr.open({
+  type: "access",
+  requesterId: "user-1",
+  legalBasis: "consent",
+})
+await kernel.dsr.verifyIdentity({request: request.id, method: "email", verifiedBy: "dpo"})
+const result = await kernel.dsr.process({request: request.id})
+
+const report = await kernel.reports.generate({framework: "GDPR"})
+const verification = await kernel.reports.verify(report.id)
 ```
 
-## Surfaces
+## Main APIs
 
-- REST/OpenAPI from schema-first contracts.
-- Optional GraphQL delegated to the same handlers.
-- MCP: `compliance.scan`, `compliance.report`, `compliance.dsr`, `compliance.evidence`.
-- CLI: `init`, `doctor`, `capabilities`, `scan`, `report`, `evidence`, `dsr`, `classify`, `retention`, `residency`, `generate`.
-- Studio and agent tools generated from public contracts.
+```ts
+kernel.classification.classify({module, resource, field?, level, purpose, legalBasis})
+kernel.classification.scan(tenantId?)
+kernel.retention.declare({name, module?, legalBasis, durationDays, action})
+kernel.retention.track({policy, resourceType, resourceId, occurredAt?})
+kernel.retention.placeHold({resourceType, resourceId, reason, legalBasis, until?})
+kernel.retention.scanDue()
+kernel.dsr.open({type, requesterId, legalBasis, scope?})
+kernel.dsr.verifyIdentity({request, method, verifiedBy})
+kernel.dsr.process({request, format?})
+kernel.policies.declare({name, rules})
+kernel.policies.runControls({framework?})
+kernel.evidence.record({kind, source, subjectType, subjectId, payload})
+kernel.evidence.verify(id)
+kernel.reports.generate({framework, from?, to?})
+kernel.reports.verify(id)
+kernel.residency.declareRule({region, allowedRegions, enforce})
+kernel.residency.transfer({fromRegion, toRegion, purpose, legalBasis?})
+kernel.scan({framework?})
+kernel.health()
+```
 
-## Guarantees
+## Persistence, signing and hooks
 
-- A control without verifiable evidence is a gap, never a success.
-- No secret in logs, errors, events, audits or evidence payloads.
-- Explicit refusal: unknown capability, missing dependency, incomplete adapter, unverified identity, transfer without legal basis, tampered evidence.
-- Multi-tenant isolation without revealing existence.
-- Evidence is append-only; revocation is retained.
+- **Adapter**: ORM-agnostic `ComplianceAdapter`; a `MemoryComplianceAdapter` is provided. Generate the SQL schema and the adapter skeleton with `raiton compliance generate`.
+- **Evidence**: `EvidenceSigner`; the local Ed25519 signer is provided for tests. In production, plug a KMS/HSM signer, ideally through `@raiton/vault` (`setEvidenceSigner`).
+- **Instrumented modules**: `ComplianceModuleHooks` exposes `classify`, `retain`, `collect`, `erase`, `object` and `evidence`. The module never crawls an arbitrary database.
+- **Ecosystem hooks**: vault for signing and crypto-shredding, workflow for human tasks, auth for identity, notify for deadlines, studio for dashboards.
 
-See [AGENTS.md](./AGENTS.md) for invariants, [docs/errors.md](./docs/errors.md) for the error catalogue, [docs/security.md](./docs/security.md) for the threat model and [docs/migration.md](./docs/migration.md) for the compatibility policy.
+## Security and invariants
+
+- No declared compliance without verifiable evidence: an unproven control is a gap.
+- No secret in logs, errors, events or snapshots; audit contexts and evidence payloads are scrubbed.
+- Explicit refusal on unknown capability, missing dependency, incomplete adapter, unverified identity, transfer without legal basis or tampered evidence.
+- Multi-tenant isolation: a cross-tenant access returns the same refusal, without revealing the resource's existence.
+- Evidence is append-only; a revocation keeps the evidence and its reason.
+
+## Specifications
+
+| Code | Specification | Priority | Status |
+|---|---|---|---|
+| 001 | [@raiton/compliance foundation](./specs/001-compliance-foundation/spec.md) | P1 | Implemented |
+| 001-Q | [Quality checklist](./specs/001-compliance-foundation/checklists/requirements.md) | — | Validated |
+
+## Documentation
+
+- [Error catalogue FR](./docs/errors.fr.md) · [EN](./docs/errors.md)
+- [Security FR](./docs/security.fr.md) · [EN](./docs/security.md)
+- [Migration FR](./docs/migration.fr.md) · [EN](./docs/migration.md)
+- [Agents guide](./AGENTS.md) · [llms.txt](./llms.txt)
+- [Changelog](./CHANGELOG.md)
+- [Full example](./examples/basic.ts)
