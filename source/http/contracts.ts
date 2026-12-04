@@ -47,6 +47,19 @@ export const ClassificationQuery = t.object({
   ...tenant,
 })
 
+export const AssetOutput = t.object({
+  id: t.string(),
+  tenantId: t.optional(t.string()),
+  module: t.string(),
+  resource: t.string(),
+  field: t.optional(t.string()),
+  kind: t.string(),
+  ownerId: t.optional(t.string()),
+  metadata: t.optional(t.any()),
+  createdAt: t.string(),
+  updatedAt: t.string(),
+})
+
 export const ClassificationOutput = t.object({
   id: t.string(),
   tenantId: t.optional(t.string()),
@@ -156,6 +169,31 @@ export const RetentionExecutionOutput = t.object({
   updatedAt: t.string(),
 })
 
+export const RetentionHoldOutput = t.object({
+  id: t.string(),
+  tenantId: t.optional(t.string()),
+  policyId: t.optional(t.string()),
+  resourceType: t.string(),
+  resourceId: t.optional(t.string()),
+  reason: t.string(),
+  legalBasis: t.string(),
+  until: t.optional(t.string()),
+  active: t.boolean(),
+  createdAt: t.string(),
+  releasedAt: t.optional(t.string()),
+  metadata: t.optional(t.any()),
+})
+
+export const RetentionScanOutput = t.object({
+  due: t.number(),
+  executed: t.number(),
+  extended: t.number(),
+  skipped: t.number(),
+  failed: t.number(),
+  executions: t.array(RetentionExecutionOutput),
+  findings: t.array(t.any()),
+})
+
 // DSR -----------------------------------------------------------------------
 
 export const OpenDsrBody = t.object({
@@ -239,6 +277,14 @@ export const DsrExportOutput = t.object({
   createdAt: t.string(),
 })
 
+export const DsrProcessOutput = t.object({
+  request: DsrOutput,
+  export: t.optional(DsrExportOutput),
+  complete: t.boolean(),
+  exceptions: t.array(t.string()),
+  evidenceIds: t.array(t.string()),
+})
+
 // Policies and controls -----------------------------------------------------
 
 export const DeclarePolicyBody = t.object({
@@ -310,6 +356,16 @@ export const ControlRunOutput = t.object({
   details: t.optional(t.any()),
   evidenceId: t.optional(t.string()),
   executedAt: t.string(),
+})
+
+export const PolicyEvaluationOutput = t.object({
+  id: t.string(),
+  policyId: t.string(),
+  tenantId: t.optional(t.string()),
+  status: t.string(),
+  results: t.array(t.any()),
+  evaluatedAt: t.string(),
+  evidenceId: t.optional(t.string()),
 })
 
 // Evidence ------------------------------------------------------------------
@@ -561,6 +617,22 @@ export const ScanBody = t.object({
   ...actor,
 })
 
+export const ScanOutput = t.object({
+  id: t.string(),
+  tenantId: t.optional(t.string()),
+  startedAt: t.string(),
+  completedAt: t.string(),
+  status: t.string(),
+  classification: t.any(),
+  retention: t.any(),
+  dsr: t.any(),
+  residency: t.any(),
+  controls: t.array(ControlRunOutput),
+  evidence: t.any(),
+  findings: t.array(t.any()),
+  gaps: t.array(t.any()),
+})
+
 export const HealthOutput = t.object({
   status: t.string(),
   mode: t.string(),
@@ -578,7 +650,7 @@ export const HealthOutput = t.object({
  * outputs. Every entry delegates to the same CQRS handler and guards.
  */
 export const COMPLIANCE_HTTP_CONTRACTS = {
-  "compliance.classification.asset": {method: "POST", path: "/compliance/assets", input: DeclareAssetBody, output: t.any(), scopes: ["compliance:classification"]},
+  "compliance.classification.asset": {method: "POST", path: "/compliance/assets", input: DeclareAssetBody, output: AssetOutput, scopes: ["compliance:classification"]},
   "compliance.classification.classify": {method: "POST", path: "/compliance/classifications", input: ClassifyBody, output: ClassificationOutput, scopes: ["compliance:classification"]},
   "compliance.classification.get": {method: "GET", path: "/compliance/classifications/get", input: t.object({classificationId: t.string(), ...tenant}), output: ClassificationOutput, scopes: ["compliance:classification"]},
   "compliance.classification.list": {method: "GET", path: "/compliance/classifications", input: ClassificationQuery, output: t.array(ClassificationOutput), scopes: ["compliance:classification"]},
@@ -586,22 +658,22 @@ export const COMPLIANCE_HTTP_CONTRACTS = {
   "compliance.retention.declare": {method: "POST", path: "/compliance/retention/policies", input: DeclareRetentionBody, output: RetentionPolicyOutput, scopes: ["compliance:retention"]},
   "compliance.retention.list": {method: "GET", path: "/compliance/retention/policies", input: t.object({enabled: t.optional(t.boolean()), ...tenant}), output: t.array(RetentionPolicyOutput), scopes: ["compliance:retention"]},
   "compliance.retention.track": {method: "POST", path: "/compliance/retention/records", input: TrackRetentionBody, output: RetentionExecutionOutput, scopes: ["compliance:retention"]},
-  "compliance.retention.hold": {method: "POST", path: "/compliance/retention/holds", input: PlaceRetentionHoldBody, output: t.any(), scopes: ["compliance:retention"]},
-  "compliance.retention.release": {method: "POST", path: "/compliance/retention/holds/release", input: ReleaseRetentionHoldBody, output: t.any(), scopes: ["compliance:retention"]},
-  "compliance.retention.scan": {method: "POST", path: "/compliance/retention/scan", input: RetentionScanBody, output: t.any(), scopes: ["compliance:retention"]},
+  "compliance.retention.hold": {method: "POST", path: "/compliance/retention/holds", input: PlaceRetentionHoldBody, output: RetentionHoldOutput, scopes: ["compliance:retention"]},
+  "compliance.retention.release": {method: "POST", path: "/compliance/retention/holds/release", input: ReleaseRetentionHoldBody, output: RetentionHoldOutput, scopes: ["compliance:retention"]},
+  "compliance.retention.scan": {method: "POST", path: "/compliance/retention/scan", input: RetentionScanBody, output: RetentionScanOutput, scopes: ["compliance:retention"]},
   "compliance.retention.due": {method: "GET", path: "/compliance/retention/due", input: t.object({...tenant}), output: t.array(RetentionExecutionOutput), scopes: ["compliance:retention"]},
 
   "compliance.dsr.open": {method: "POST", path: "/compliance/dsr", input: OpenDsrBody, output: DsrOutput, scopes: ["compliance:dsr"]},
   "compliance.dsr.list": {method: "GET", path: "/compliance/dsr", input: DsrQuery, output: t.array(DsrOutput), scopes: ["compliance:dsr"]},
   "compliance.dsr.get": {method: "GET", path: "/compliance/dsr/get", input: t.object({requestId: t.string(), ...tenant}), output: DsrOutput, scopes: ["compliance:dsr"]},
   "compliance.dsr.verify": {method: "POST", path: "/compliance/dsr/verify", input: VerifyDsrBody, output: DsrOutput, scopes: ["compliance:dsr"]},
-  "compliance.dsr.process": {method: "POST", path: "/compliance/dsr/process", input: ProcessDsrBody, output: t.any(), scopes: ["compliance:dsr"]},
+  "compliance.dsr.process": {method: "POST", path: "/compliance/dsr/process", input: ProcessDsrBody, output: DsrProcessOutput, scopes: ["compliance:dsr"]},
   "compliance.dsr.reject": {method: "POST", path: "/compliance/dsr/reject", input: RejectDsrBody, output: DsrOutput, scopes: ["compliance:dsr"]},
   "compliance.dsr.overdue": {method: "GET", path: "/compliance/dsr/overdue", input: t.object({...tenant}), output: t.array(DsrOutput), scopes: ["compliance:dsr"]},
   "compliance.dsr.export": {method: "GET", path: "/compliance/dsr/export", input: t.object({exportId: t.string(), ...tenant}), output: DsrExportOutput, scopes: ["compliance:dsr"]},
 
   "compliance.policies.declare": {method: "POST", path: "/compliance/policies", input: DeclarePolicyBody, output: PolicyOutput, scopes: ["compliance:policies"]},
-  "compliance.policies.evaluate": {method: "POST", path: "/compliance/policies/evaluate", input: EvaluatePolicyBody, output: t.any(), scopes: ["compliance:policies"]},
+  "compliance.policies.evaluate": {method: "POST", path: "/compliance/policies/evaluate", input: EvaluatePolicyBody, output: PolicyEvaluationOutput, scopes: ["compliance:policies"]},
   "compliance.controls.run": {method: "POST", path: "/compliance/controls/run", input: RunControlsBody, output: t.array(ControlRunOutput), scopes: ["compliance:policies"]},
   "compliance.controls.list": {method: "GET", path: "/compliance/controls", input: ControlsQuery, output: t.array(ControlOutput), scopes: ["compliance:policies"]},
   "compliance.controls.runs": {method: "GET", path: "/compliance/controls/runs", input: t.object({framework: t.optional(t.string()), status: t.optional(t.string()), since: t.optional(t.string()), limit: t.optional(t.number()), ...tenant}), output: t.array(ControlRunOutput), scopes: ["compliance:policies"]},
@@ -625,6 +697,6 @@ export const COMPLIANCE_HTTP_CONTRACTS = {
   "compliance.residency.transfer": {method: "POST", path: "/compliance/residency/transfer", input: TransferBody, output: TransferOutput, scopes: ["compliance:residency"]},
   "compliance.residency.transfers": {method: "GET", path: "/compliance/residency/transfers", input: TransfersQuery, output: t.array(TransferOutput), scopes: ["compliance:residency"]},
 
-  "compliance.scan": {method: "POST", path: "/compliance/scan", input: ScanBody, output: t.any(), scopes: ["compliance:scan"]},
+  "compliance.scan": {method: "POST", path: "/compliance/scan", input: ScanBody, output: ScanOutput, scopes: ["compliance:scan"]},
   "compliance.health": {method: "GET", path: "/compliance/health", input: t.object({}), output: HealthOutput, scopes: ["compliance:read"]},
 } as const
