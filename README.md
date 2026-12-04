@@ -128,8 +128,8 @@ kernel.health()
 
 | Code | Specification | Priority | Status |
 |---|---|---|---|
-| 001 | [@raiton/compliance foundation](./specs/001-compliance-foundation/spec.md) | P1 | Implemented |
-| 001-Q | [Quality checklist](./specs/001-compliance-foundation/checklists/requirements.md) | — | Validated |
+| 001 | @raiton/compliance foundation (local spec) | P1 | Implemented |
+| 001-Q | Quality checklist (local spec) | — | Validated |
 
 ## Documentation
 
