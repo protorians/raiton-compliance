@@ -24,6 +24,16 @@
 | `frameworks` | GDPR, HIPAA, PCI-DSS, SOC2, ISO 27001, AI Act et PSD2/SEPA versionnés. | policies | Implémentée |
 | `data-residency` | Localisation, transferts, régions et restrictions par tenant et finalité. | data-classification | Implémentée |
 
+## Artifact Bridge
+
+Le Bolt se consomme via l'**Artifact Bridge** Raiton, chemin d'intégration par défaut. Son `package.json` déclare :
+
+```json
+"raiton": { "artifacts": "./source/artifacts.ts" }
+```
+
+Le bridge découvre et monte `CompliancePlugin`, les handlers CQRS, les événements, les contrats HTTP, `ComplianceMcpServer`, les outils d'agents, les ressources Studio et les descripteurs de jobs. Le code applicatif n'appelle pas `app.register(new CompliancePlugin())` et ne câble aucune surface à la main. Le plugin programmatique reste disponible via `@raiton/compliance/plugin` pour les intégrations hors bridge.
+
 ## Surfaces
 
 - **REST** : routes générées depuis les contrats schema-first (`COMPLIANCE_HTTP_CONTRACTS`).
