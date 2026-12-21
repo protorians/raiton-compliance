@@ -5,8 +5,8 @@ Executable compliance for the Raiton framework: data classification, retention, 
 ## Package
 
 - Name: `@raiton/compliance`
-- Version: `0.0.1`
-- Runtime: Bun >= 1.4, Raiton `6.20.1-beta.42`
+- Version: `0.0.2`
+- Runtime: Bun >= 1.4, Raiton `6.22.0-beta.48`
 - Entry point: `source/index.ts`
 - CLI: `raiton compliance ...`
 

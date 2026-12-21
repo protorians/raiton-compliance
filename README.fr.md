@@ -5,7 +5,7 @@
 > Classification, rétention, DSR, politiques, preuves, rapports, frameworks et résidence des données.
 
 **Famille** : Trust, Crypto & Compliance  
-**Framework cible** : Raiton `6.20.1-beta.42`
+**Framework cible** : Raiton `6.22.0-beta.48`
 
 ## Rôle
 

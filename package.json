@@ -1,6 +1,6 @@
 {
   "name": "@raiton/compliance",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "Executable compliance for the Raiton framework: data classification, retention, DSR, policies, evidence, reports, frameworks and data residency.",
   "repository": {
     "type": "git",
@@ -61,7 +61,7 @@
   },
   "devDependencies": {
     "@types/bun": "^1.4.2",
-    "raiton": "^6.20.1-beta.42",
+    "raiton": "^6.22.0-beta.48",
     "typescript": "^7.0.2"
   },
   "engines": {
@@ -76,7 +76,7 @@
     "@raiton/studio": "^0.1.0",
     "@raiton/vault": "^0.0.1",
     "@raiton/workflow": "^0.1.0",
-    "raiton": "^6.20.1-beta.42"
+    "raiton": "^6.22.0-beta.48"
   },
   "peerDependenciesMeta": {
     "@raiton/agents": {
