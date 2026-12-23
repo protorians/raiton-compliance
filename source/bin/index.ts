@@ -4,7 +4,7 @@ import {Command} from "commander"
 import {RaitonCommands, RaitonConfig} from "raiton/core"
 import ComplianceCommand from "../commands/definitions.ts"
 
-const cli = new Command().name("raiton-compliance").version("0.0.1")
+const cli = new Command().name("raiton-compliance").version("0.0.3")
 
 try {
   await RaitonConfig.sync(process.cwd())

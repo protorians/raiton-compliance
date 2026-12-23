@@ -1,5 +1,7 @@
 # Catalogue d'erreurs — @raiton/compliance
 
+[English](./errors.md) | **Français**
+
 Chaque erreur publique porte un code stable, un statut HTTP cohérent et une remédiation documentée. Un refus ne révèle jamais l'existence d'une ressource ou d'un tenant.
 
 | Code | Statut | Message |

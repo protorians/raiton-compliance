@@ -65,7 +65,7 @@ export abstract class ComplianceDomainCommand extends RaitonCommand {
 export default class ComplianceCommand extends ComplianceDomainCommand {
   readonly name = "compliance"
   readonly description = "Conformité exécutable (@raiton/compliance)"
-  readonly version = "0.0.1"
+  readonly version = "0.0.3"
 
   register(): void {
     const compliance = this.complianceParent

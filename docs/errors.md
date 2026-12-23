@@ -1,5 +1,7 @@
 # Error catalogue — @raiton/compliance
 
+**English** | [Français](./errors.fr.md)
+
 Every public error carries a stable code, a coherent HTTP status and a documented remediation. A refusal never reveals the existence of a resource or a tenant.
 
 | Code | Status | Message |

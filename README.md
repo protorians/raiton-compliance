@@ -5,7 +5,7 @@
 > Data classification, retention, DSR, policies, evidence, reports, frameworks and data residency.
 
 **Family**: Trust, Crypto & Compliance  
-**Target framework**: Raiton `6.22.0-beta.48`
+**Target framework**: Raiton `6.23.2-beta.51`
 
 ## Role
 
@@ -143,9 +143,9 @@ kernel.health()
 
 ## Documentation
 
-- [Error catalogue FR](./docs/errors.fr.md) · [EN](./docs/errors.md)
-- [Security FR](./docs/security.fr.md) · [EN](./docs/security.md)
-- [Migration FR](./docs/migration.fr.md) · [EN](./docs/migration.md)
+- [Error catalogue EN](./docs/errors.md) · [FR](./docs/errors.fr.md)
+- [Security EN](./docs/security.md) · [FR](./docs/security.fr.md)
+- [Migration EN](./docs/migration.md) · [FR](./docs/migration.fr.md)
 - [Agents guide](./AGENTS.md) · [llms.txt](./llms.txt)
 - [Changelog](./CHANGELOG.md)
 - [Full example](./examples/basic.ts)

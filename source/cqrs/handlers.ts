@@ -1,4 +1,5 @@
 import {CommandHandler, QueryHandler} from "raiton/cqrs"
+import {Hookable} from "raiton/framework"
 import {ComplianceRuntime} from "../kernel.ts"
 import type {
   ClassificationLevel,
@@ -27,6 +28,7 @@ function actorOf(payload: Record<string, any>): ComplianceActor {
 
 // Classification ------------------------------------------------------------
 
+@Hookable()
 @CommandHandler(C.DeclareAssetCommand)
 export class DeclareAssetHandler {
   async handle(message: any) {
@@ -43,6 +45,7 @@ export class DeclareAssetHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.ClassifyCommand)
 export class ClassifyHandler {
   async handle(message: any) {
@@ -66,6 +69,7 @@ export class ClassifyHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.GetClassificationQuery)
 export class GetClassificationHandler {
   async handle(message: any) {
@@ -73,6 +77,7 @@ export class GetClassificationHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListClassificationsQuery)
 export class ListClassificationsHandler {
   async handle(message: any) {
@@ -89,6 +94,7 @@ export class ListClassificationsHandler {
 
 // Retention -----------------------------------------------------------------
 
+@Hookable()
 @CommandHandler(C.DeclareRetentionPolicyCommand)
 export class DeclareRetentionPolicyHandler {
   async handle(message: any) {
@@ -111,6 +117,7 @@ export class DeclareRetentionPolicyHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.TrackRetentionCommand)
 export class TrackRetentionHandler {
   async handle(message: any) {
@@ -126,6 +133,7 @@ export class TrackRetentionHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.PlaceRetentionHoldCommand)
 export class PlaceRetentionHoldHandler {
   async handle(message: any) {
@@ -143,6 +151,7 @@ export class PlaceRetentionHoldHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.ReleaseRetentionHoldCommand)
 export class ReleaseRetentionHoldHandler {
   async handle(message: any) {
@@ -154,6 +163,7 @@ export class ReleaseRetentionHoldHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.RetentionScanCommand)
 export class RetentionScanHandler {
   async handle(message: any) {
@@ -161,6 +171,7 @@ export class RetentionScanHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.RetentionDueQuery)
 export class RetentionDueHandler {
   async handle(message: any) {
@@ -168,6 +179,7 @@ export class RetentionDueHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListRetentionPoliciesQuery)
 export class ListRetentionPoliciesHandler {
   async handle(message: any) {
@@ -180,6 +192,7 @@ export class ListRetentionPoliciesHandler {
 
 // DSR -----------------------------------------------------------------------
 
+@Hookable()
 @CommandHandler(C.OpenDsrCommand)
 export class OpenDsrHandler {
   async handle(message: any) {
@@ -199,6 +212,7 @@ export class OpenDsrHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.VerifyDsrCommand)
 export class VerifyDsrHandler {
   async handle(message: any) {
@@ -213,6 +227,7 @@ export class VerifyDsrHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.ProcessDsrCommand)
 export class ProcessDsrHandler {
   async handle(message: any) {
@@ -225,6 +240,7 @@ export class ProcessDsrHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.RejectDsrCommand)
 export class RejectDsrHandler {
   async handle(message: any) {
@@ -237,6 +253,7 @@ export class RejectDsrHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.GetDsrQuery)
 export class GetDsrHandler {
   async handle(message: any) {
@@ -244,6 +261,7 @@ export class GetDsrHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListDsrQuery)
 export class ListDsrHandler {
   async handle(message: any) {
@@ -256,6 +274,7 @@ export class ListDsrHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.DsrOverdueQuery)
 export class DsrOverdueHandler {
   async handle(message: any) {
@@ -263,6 +282,7 @@ export class DsrOverdueHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.GetDsrExportQuery)
 export class GetDsrExportHandler {
   async handle(message: any) {
@@ -272,6 +292,7 @@ export class GetDsrExportHandler {
 
 // Policies and controls -----------------------------------------------------
 
+@Hookable()
 @CommandHandler(C.DeclarePolicyCommand)
 export class DeclarePolicyHandler {
   async handle(message: any) {
@@ -289,6 +310,7 @@ export class DeclarePolicyHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.EvaluatePolicyCommand)
 export class EvaluatePolicyHandler {
   async handle(message: any) {
@@ -296,6 +318,7 @@ export class EvaluatePolicyHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.RunControlsCommand)
 export class RunControlsHandler {
   async handle(message: any) {
@@ -307,6 +330,7 @@ export class RunControlsHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListControlsQuery)
 export class ListControlsHandler {
   async handle(message: any) {
@@ -318,6 +342,7 @@ export class ListControlsHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListControlRunsQuery)
 export class ListControlRunsHandler {
   async handle(message: any) {
@@ -333,6 +358,7 @@ export class ListControlRunsHandler {
 
 // Evidence ------------------------------------------------------------------
 
+@Hookable()
 @CommandHandler(C.RecordEvidenceCommand)
 export class RecordEvidenceHandler {
   async handle(message: any) {
@@ -352,6 +378,7 @@ export class RecordEvidenceHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.VerifyEvidenceQuery)
 export class VerifyEvidenceHandler {
   async handle(message: any) {
@@ -359,6 +386,7 @@ export class VerifyEvidenceHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.RevokeEvidenceCommand)
 export class RevokeEvidenceHandler {
   async handle(message: any) {
@@ -371,6 +399,7 @@ export class RevokeEvidenceHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListEvidenceQuery)
 export class ListEvidenceHandler {
   async handle(message: any) {
@@ -388,6 +417,7 @@ export class ListEvidenceHandler {
 
 // Frameworks ----------------------------------------------------------------
 
+@Hookable()
 @QueryHandler(C.ListFrameworksQuery)
 export class ListFrameworksHandler {
   async handle(message: any) {
@@ -398,6 +428,7 @@ export class ListFrameworksHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.RegisterFrameworkCommand)
 export class RegisterFrameworkHandler {
   async handle(message: any) {
@@ -416,6 +447,7 @@ export class RegisterFrameworkHandler {
 
 // Reports -------------------------------------------------------------------
 
+@Hookable()
 @CommandHandler(C.GenerateReportCommand)
 export class GenerateReportHandler {
   async handle(message: any) {
@@ -431,6 +463,7 @@ export class GenerateReportHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.VerifyReportQuery)
 export class VerifyReportHandler {
   async handle(message: any) {
@@ -438,6 +471,7 @@ export class VerifyReportHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.GetReportQuery)
 export class GetReportHandler {
   async handle(message: any) {
@@ -445,6 +479,7 @@ export class GetReportHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListReportsQuery)
 export class ListReportsHandler {
   async handle(message: any) {
@@ -459,6 +494,7 @@ export class ListReportsHandler {
 
 // Residency -----------------------------------------------------------------
 
+@Hookable()
 @CommandHandler(C.DeclareResidencyRuleCommand)
 export class DeclareResidencyRuleHandler {
   async handle(message: any) {
@@ -476,6 +512,7 @@ export class DeclareResidencyRuleHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.DeclareLocationCommand)
 export class DeclareLocationHandler {
   async handle(message: any) {
@@ -490,6 +527,7 @@ export class DeclareLocationHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.CheckResidencyQuery)
 export class CheckResidencyHandler {
   async handle(message: any) {
@@ -503,6 +541,7 @@ export class CheckResidencyHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.TransferCommand)
 export class TransferHandler {
   async handle(message: any) {
@@ -520,6 +559,7 @@ export class TransferHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListTransfersQuery)
 export class ListTransfersHandler {
   async handle(message: any) {
@@ -535,6 +575,7 @@ export class ListTransfersHandler {
 
 // Scan and health -----------------------------------------------------------
 
+@Hookable()
 @CommandHandler(C.ScanCommand)
 export class ScanHandler {
   async handle(message: any) {
@@ -546,6 +587,7 @@ export class ScanHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ComplianceHealthQuery)
 export class ComplianceHealthHandler {
   async handle() {

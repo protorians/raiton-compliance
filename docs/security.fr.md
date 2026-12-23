@@ -1,5 +1,7 @@
 # Sécurité — @raiton/compliance
 
+[English](./security.md) | **Français**
+
 ## Modèle de menace
 
 Le module traite des métadonnées de conformité, des preuves et des exports DSR. Il ne détient pas les clés cryptographiques de production et ne remplace ni un KMS, ni un HSM, ni `@raiton/vault`.

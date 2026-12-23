@@ -1,5 +1,7 @@
 # Guide de migration — @raiton/compliance
 
+[English](./migration.md) | **Français**
+
 **Version de contrat actuelle** : `1.0.0`  
 **Version de configuration** : `1`
 

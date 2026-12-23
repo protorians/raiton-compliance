@@ -1,4 +1,4 @@
-import {McpArg, McpServer, McpTool} from "raiton/framework"
+import {Hookable, McpArg, McpServer, McpTool} from "raiton/framework"
 import type {DsrType, FrameworkCode} from "../types.ts"
 import {ComplianceRuntime} from "../kernel.ts"
 
@@ -13,9 +13,10 @@ function kernel() {
  * handlers as HTTP, CLI and Studio: authorization, tenant resolution, masking
  * and rate limiting are not reimplemented here.
  */
+@Hookable()
 @McpServer({
   name: "compliance",
-  version: "0.0.1",
+  version: "0.0.3",
   path: "/__raiton/mcp/compliance",
   description: "Conformité exécutable : classification, rétention, DSR, preuves, rapports, frameworks et résidence.",
   exposeDestructive: true,

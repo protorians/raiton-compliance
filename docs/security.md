@@ -1,5 +1,7 @@
 # Security — @raiton/compliance
 
+**English** | [Français](./security.fr.md)
+
 ## Threat model
 
 The module handles compliance metadata, evidence and DSR exports. It does not hold production cryptographic keys and does not replace a KMS, an HSM or `@raiton/vault`.
